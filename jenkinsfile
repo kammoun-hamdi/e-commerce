@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps { git 'https://github.com/marwaiset/e-commerce.git' }
+        }
+
+        stage('Build') {
+            steps { sh 'mvn clean install -DskipTests' }
+        }
+
+        stage('Tests') {
+            steps { sh 'mvn test' }
+        }
+
+        stage('SAST - Trivy') {
+            steps { sh 'trivy fs --exit-code 0 --severity HIGH .' }
+        }
+
+        stage('Package') {
+            steps { sh 'mvn package' }
+        }
+
+        stage('Deploy to PROD') {
+            steps {
+                sh 'scp target/*.jar user@IP_PROD:/home/user/app.jar'
+            }
+        }
+    }
+}
