@@ -24,7 +24,7 @@ pipeline {
 
         stage('Deploy to PROD') {
             steps {
-                sh 'scp target/*.jar user@IP_PROD:/home/user/app.jar'
+                sh 'scp target/*.jar kammoun@192.168.146.139:/home/user/app.jar'
             }
         }
     }
